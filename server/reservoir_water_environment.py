@@ -47,11 +47,17 @@ class ReservoirWaterEnvironment(Environment):
         """
         self._state = State(episode_id=str(uuid4()), step_count=0)
         
-        # Switch task based on OpenEnv Config
-        if config and config.task_id == T2:
+        task_key = "task1_easy"
+        if config is not None:
+            if isinstance(config, dict):
+                task_key = config.get("task_id", "task1_easy")
+            else:
+                task_key = getattr(config, "task_id", "task1_easy")
+
+        if task_key == T2:
             cfg = get_task2_config()
             self._core_env = ReservoirEnv(cfg, horizon=H2, task_id=T2)
-        elif config and config.task_id == T3:
+        elif task_key == T3:
             cfg = get_task3_config()
             self._core_env = ReservoirEnv(cfg, horizon=H3, task_id=T3)
         else: # Default task1_easy

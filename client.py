@@ -47,35 +47,17 @@ class ReservoirWaterEnv(
     def _step_payload(self, action: ReservoirWaterAction) -> Dict:
         """
         Convert ReservoirWaterAction to JSON payload for step message.
-
-        Args:
-            action: ReservoirWaterAction instance
-
-        Returns:
-            Dictionary representation suitable for JSON encoding
         """
         return {
-            "message": action.message,
+            "transfers": action.transfers,
         }
 
     def _parse_result(self, payload: Dict) -> StepResult[ReservoirWaterObservation]:
         """
         Parse server response into StepResult[ReservoirWaterObservation].
-
-        Args:
-            payload: JSON response data from server
-
-        Returns:
-            StepResult with ReservoirWaterObservation
         """
         obs_data = payload.get("observation", {})
-        observation = ReservoirWaterObservation(
-            echoed_message=obs_data.get("echoed_message", ""),
-            message_length=obs_data.get("message_length", 0),
-            done=payload.get("done", False),
-            reward=payload.get("reward"),
-            metadata=obs_data.get("metadata", {}),
-        )
+        observation = ReservoirWaterObservation(**obs_data)
 
         return StepResult(
             observation=observation,
