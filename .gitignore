@@ -1,0 +1,32 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+.env
+
+# Built outputs / Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project specific
+output/
+outputs/
+*.log
+
+# OpenEnv
+.openenv/
